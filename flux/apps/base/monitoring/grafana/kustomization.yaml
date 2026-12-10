@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ./helmrepository.yaml
   - ./loki.yaml
-  - ./promtail.yaml
+  # LOCAL: k3d file limit
+  # - ./promtail.yaml
   - ./tempo.yaml
 
