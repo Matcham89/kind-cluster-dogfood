@@ -28,11 +28,11 @@ spec:
       dev:
         enabled: true
       standalone:
-        enabled: "false"
+        enabled: false
       service:
         type: ClusterIP
     injector:
-      enabled: "false"
+      enabled: false
     csi:
       enabled: false
     ui:
