@@ -9,6 +9,7 @@ resources:
   - ./authentik
   - ./cnpg-system
   - ./databases
+  - ./demo
   - ./external-services
   - ./flux-system
   - ./ingress
