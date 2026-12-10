@@ -32,7 +32,7 @@ spec:
   values:
     installCRDs: true
     bitwarden-sdk-server:
-      enabled: true
+      enabled: false
     certManager:
       enabled: true
       issuer:
