@@ -8,6 +8,16 @@ spec:
   validationActions:
     - Audit
   matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kube-public
+            - kube-node-lease
+            - kyverno
+            - flux-system
     resourceRules:
       - apiGroups:
           - ""
