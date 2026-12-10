@@ -9,6 +9,6 @@ components:
 resources:
   - ./secrets/ks.yaml
   - ./gateway/ks.yaml
-  - ./tunnel/ks.yaml
+  # - ./tunnel/ks.yaml  # LOCAL: no Cloudflare tunnel
   - ./httproutes/ks.yaml
   - ./referencegrants/ks.yaml
