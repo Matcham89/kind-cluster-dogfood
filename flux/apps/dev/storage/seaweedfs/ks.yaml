@@ -19,7 +19,7 @@ spec:
   prune: true
   wait: true
   dependsOn:
-    - name: longhorn
-      namespace: longhorn-system
+    # - name: longhorn  # LOCAL: Longhorn excluded
+    #   namespace: longhorn-system
     - name: seaweedfs-secrets
       namespace: storage
