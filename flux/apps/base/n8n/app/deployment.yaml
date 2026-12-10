@@ -73,6 +73,11 @@ spec:
           volumeMounts:
             - name: n8n-data
               mountPath: /home/node/.n8n
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
       restartPolicy: Always
       volumes:
         - name: n8n-data
