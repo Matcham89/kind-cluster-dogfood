@@ -2,7 +2,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ./1password
+  # - ./1password  # LOCAL: requires 1Password Connect
   - ./agentdesktop
   - ./agentflow-system
   - ./agentgateway-system
@@ -16,7 +16,7 @@ resources:
   # - ./kagent  # DISABLED: substrate 0.0.21 broken pod identity, needs cleanup
   - ./kube-ops
   - ./kube-system
-  - ./longhorn-system
+  # - ./longhorn-system  # LOCAL: host has no iSCSI
   - ./metrics-server
   - ./monitoring
   - ./n8n
