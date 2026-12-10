@@ -8,3 +8,4 @@ components:
 
 resources:
   - ./app/ks.yaml
+  - ./policies/ks.yaml
