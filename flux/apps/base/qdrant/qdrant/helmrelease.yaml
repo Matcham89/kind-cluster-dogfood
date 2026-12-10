@@ -46,7 +46,7 @@ spec:
       accessModes:
         - ReadWriteOnce
       size: 10Gi
-      storageClassName: longhorn
+      storageClassName: local-path
 
     # LAN access: home-pool only had 192.168.1.215 free (.201-.214,.216 are
     # already claimed by ingress-gateway/kgateway/monitoring services).
