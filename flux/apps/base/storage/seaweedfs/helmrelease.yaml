@@ -38,7 +38,7 @@ spec:
       replicas: 1
       data:
         type: "persistentVolumeClaim"
-        storageClass: "longhorn"
+        storageClass: "local-path"
         size: "1Gi"
       logs:
         type: "emptyDir"
@@ -57,7 +57,7 @@ spec:
       dataDirs:
         - name: data
           type: "persistentVolumeClaim"
-          storageClass: "longhorn"
+          storageClass: "local-path"
           size: "20Gi"
           maxVolumes: 0
       logs:
@@ -78,7 +78,7 @@ spec:
       replicas: 1
       data:
         type: "persistentVolumeClaim"
-        storageClass: "longhorn"
+        storageClass: "local-path"
         size: "5Gi"
       logs:
         type: "emptyDir"
