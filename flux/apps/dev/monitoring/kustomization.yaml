@@ -10,6 +10,7 @@ resources:
   - ./flux-alerts/ks.yaml
   - ./grafana/ks.yaml
   - ./kube-prometheus-stack/ks.yaml
+  - ./podmonitors/ks.yaml
   - ./open-telemetry/ks.yaml
   - ./limit-range-override
   - ./network-policies/ks.yaml
