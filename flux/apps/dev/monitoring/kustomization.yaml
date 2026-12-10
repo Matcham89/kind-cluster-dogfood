@@ -11,7 +11,7 @@ resources:
   - ./grafana/ks.yaml
   - ./kube-prometheus-stack/ks.yaml
   - ./podmonitors/ks.yaml
-  - ./open-telemetry/ks.yaml
+  # - ./open-telemetry/ks.yaml  # LOCAL: otel webhook unusable on k3d
   - ./limit-range-override
   - ./network-policies/ks.yaml
   # - ./seaweedfs/ks.yaml
