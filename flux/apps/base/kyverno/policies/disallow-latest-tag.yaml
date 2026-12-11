@@ -6,7 +6,7 @@ metadata:
   name: disallow-latest-tag
 spec:
   validationActions:
-    - Audit
+    - Deny
   matchConstraints:
     namespaceSelector:
       matchExpressions:
