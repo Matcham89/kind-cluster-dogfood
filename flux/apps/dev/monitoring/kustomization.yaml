@@ -15,4 +15,3 @@ resources:
   # - ./open-telemetry/ks.yaml  # LOCAL: otel webhook unusable on k3d
   - ./limit-range-override
   - ./network-policies/ks.yaml
-  # - ./seaweedfs/ks.yaml
