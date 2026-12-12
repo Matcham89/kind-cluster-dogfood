@@ -4,6 +4,8 @@ kind: ConfigMap
 metadata:
   name: n8n-dashboard
   namespace: monitoring
+  annotations:
+    grafana_folder: Applications
   labels:
     grafana_dashboard: "1"
 data:
