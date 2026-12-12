@@ -156,42 +156,6 @@ spec:
         enabled: false
         type: pvc
         size: 10Gi
-      datasources:
-        datasources.yaml:
-          apiVersion: 1
-          datasources:
-            - name: Prometheus
-              type: prometheus
-              uid: prometheus
-              access: proxy
-              orgId: 1
-              url: http://kube-prometheus-stack-prometheus.monitoring:9090
-              basicAuth: false
-              editable: true
-              isDefault: false
-              jsonData:
-                httpMethod: GET
-                exemplarTraceIdDestinations:
-                - name: trace_id
-                  datasourceUid: tempo
-            - name: Tempo
-              type: tempo
-              access: proxy
-              basicAuth: false
-              orgId: 1
-              uid: tempo
-              url: http://tempo.monitoring.svc.cluster.local:3200
-              isDefault: false
-              editable: true
-            - orgId: 1
-              name: Loki
-              type: loki
-              typeName: Loki
-              access: proxy
-              url: http://loki-gateway.monitoring.svc.cluster.local
-              basicAuth: false
-              isDefault: false
-              editable: true
       sidecar:
         dashboards:
           enabled: true
