@@ -164,7 +164,7 @@ spec:
           folder: /tmp/dashboards
           searchNamespace: monitoring
           provider:
-            foldersFromFilesStructure: true
+            foldersFromFilesStructure: false
           resources:
             requests:
               cpu: 50m
