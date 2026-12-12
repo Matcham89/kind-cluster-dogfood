@@ -50,3 +50,11 @@ spec:
     ports:
     - protocol: TCP
       port: 443
+  # API server endpoint lives on the container network (172.18.0.0/16);
+  # NetworkPolicy is applied after DNAT.
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - protocol: TCP
+      port: 443
