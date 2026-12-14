@@ -14,3 +14,4 @@ Select it with:
 ```bash
 python3 loop.py --harness pi
 ```
+Pi is the default sandboxed worker; pass --harness opencode to compare against opencode.
