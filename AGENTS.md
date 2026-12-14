@@ -7,7 +7,7 @@ This repository is Flux CD v2 GitOps for a single k3d Kubernetes cluster (the `d
 - `flux/apps/base/` — shared manifests (HelmReleases, policies, workloads). Mirrors an upstream homelab repo; do not add local-only changes here.
 - `flux/apps/dev/` — this environment's registrations (`ks.yaml`, kustomizations) and every `# LOCAL: <reason>` exclusion. See `flux/apps/dev/README.md` for the exclusion table.
 - `flux/clusters/` — Flux entrypoint and bootstrap (`clusters/dev` root Kustomization, FluxInstance, flux-system).
-- `flux/apps/base/network-policies/` — reusable `shared/` default-deny/DNS/scrape policies plus per-namespace rules. The CNI is Flannel, so these are documentation only (not enforced).
+- `flux/apps/base/network-policies/` — reusable `shared/` default-deny, DNS and scrape policies plus per-namespace rules; these are enforced by k3s's network policy controller, so a missing allow rule blocks traffic.
 - `flux/infra/` — Kustomize Components for the namespace templates used by dev registrations.
 
 ## How to verify
