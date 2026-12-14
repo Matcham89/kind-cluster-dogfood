@@ -76,16 +76,18 @@ spec:
       protocol: TCP
     - port: 9100
       protocol: TCP
-  # SeaweedFS metrics in the storage namespace
+  # SeaweedFS and Postgres exporter metrics in the external-services namespace
   - to:
     - namespaceSelector:
         matchLabels:
-          kubernetes.io/metadata.name: storage
+          kubernetes.io/metadata.name: external-services
       podSelector: {}
     ports:
     - port: 9327
       protocol: TCP
     - port: 8333
+      protocol: TCP
+    - port: 9187
       protocol: TCP
   # External Postgres exporter in the external-services namespace
   - to:
