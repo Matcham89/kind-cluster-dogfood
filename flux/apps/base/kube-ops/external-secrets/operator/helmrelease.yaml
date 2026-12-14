@@ -30,6 +30,8 @@ spec:
       strategy: rollback
       retries: 3
   values:
+    serviceMonitor:
+      enabled: true
     installCRDs: true
     bitwarden-sdk-server:
       enabled: false
