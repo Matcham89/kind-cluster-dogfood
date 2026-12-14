@@ -1,0 +1,33 @@
+---
+# Allow Loki to reach the Kubernetes API server (k8s-sidecar rule syncing)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: loki-egress-apiserver
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: loki
+  policyTypes:
+  - Egress
+  egress:
+  # Service CIDR — pre-DNAT destination for the kubernetes API
+  - to:
+    - ipBlock:
+        cidr: 10.43.0.0/16
+    ports:
+    - port: 443
+      protocol: TCP
+  # API server endpoint — post-DNAT destination
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - port: 443
+      protocol: TCP
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - port: 6443
+      protocol: TCP

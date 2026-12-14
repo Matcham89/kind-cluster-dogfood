@@ -6,6 +6,7 @@ resources:
   - ./allow-intra-namespace.yaml
   - ./alloy-egress.yaml
   - ./loki-egress-seaweedfs.yaml
+  - ./loki-egress-apiserver.yaml
   - ./prometheus-egress-all.yaml
   - ./grafana-ingress.yaml
   - ./grafana-egress-postgres.yaml
