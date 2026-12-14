@@ -46,3 +46,21 @@ spec:
           annotations:
             summary: "Flux resource not ready"
             description: "Flux resource {{ $labels.name }} in namespace {{ $labels.namespace }} has not been ready for over 15 minutes."
+
+        - alert: ExternalSecretNotReady
+          expr: 'externalsecret_status_condition{condition="Ready",status="False"} == 1'
+          for: 15m
+          labels:
+            severity: warning
+          annotations:
+            summary: "ExternalSecret not ready"
+            description: "ExternalSecret {{ $labels.name }} in namespace {{ $labels.exported_namespace }} has not been ready for over 15 minutes."
+
+        - alert: LokiIngesterFlushFailures
+          expr: increase(loki_ingester_chunks_flush_failures_total[10m]) > 0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Loki is failing to flush chunks"
+            description: "Loki ingester in namespace {{ $labels.namespace }} is failing to flush chunks."
