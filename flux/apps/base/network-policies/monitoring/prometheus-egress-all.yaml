@@ -47,3 +47,23 @@ spec:
     ports:
     - port: 6443
       protocol: TCP
+  # Service CIDR — pre-DNAT destination for the kubernetes API
+  - to:
+    - ipBlock:
+        cidr: 10.43.0.0/16
+    ports:
+    - port: 443
+      protocol: TCP
+  # API server endpoint — post-DNAT destination
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - port: 443
+      protocol: TCP
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - port: 6443
+      protocol: TCP
