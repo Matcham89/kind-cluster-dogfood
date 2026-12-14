@@ -67,3 +67,31 @@ spec:
     ports:
     - port: 6443
       protocol: TCP
+  # Kubelet and node-exporter metrics on the node network
+  - to:
+    - ipBlock:
+        cidr: 172.18.0.0/16
+    ports:
+    - port: 10250
+      protocol: TCP
+    - port: 9100
+      protocol: TCP
+  # SeaweedFS metrics in the storage namespace
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: storage
+      podSelector: {}
+    ports:
+    - port: 9327
+      protocol: TCP
+    - port: 8333
+      protocol: TCP
+  # External Postgres exporter in the external-services namespace
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: external-services
+    ports:
+    - port: 9187
+      protocol: TCP
