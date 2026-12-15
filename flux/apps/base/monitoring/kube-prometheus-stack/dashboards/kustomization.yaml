@@ -13,6 +13,5 @@ resources:
   - k8s-nodes.yaml
   - k8s-pods.yaml
   - postgres.yaml
-  - n8n.yaml
   - seaweedfs.yaml
 
