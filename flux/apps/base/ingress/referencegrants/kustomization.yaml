@@ -7,4 +7,3 @@ resources:
   - ./authentik.yaml
   # - ./kagent.yaml  # DISABLED: substrate/kagent removed from cluster
   - ./monitoring.yaml
-  - ./n8n.yaml
