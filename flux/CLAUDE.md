@@ -39,7 +39,7 @@ infra/                  ← Reusable Kustomize Components for namespace template
 
 **How it works:**
 1. `clusters/dev/cluster-apps.yaml` — root Flux Kustomization, sources `./flux/apps/dev`
-2. `clusters/dev/flux-instance.yaml` — FluxInstance managing Flux Operator self-upgrade; syncs from `github.com/Matcham89/home-cluster` main branch at 1-minute intervals
+2. `clusters/dev/flux-instance.yaml` — FluxInstance managing Flux Operator self-upgrade; syncs from `github.com/Matcham89/kind-cluster-dogfood` main branch at 1-minute intervals
 3. `apps/dev/**/ks.yaml` — each is a Flux `Kustomization` resource pointing to a path in `apps/base/`
 4. `apps/base/**/` — contains the actual Kubernetes manifests (HelmReleases, ConfigMaps, policies, etc.)
 
