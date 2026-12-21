@@ -28,7 +28,7 @@ spec:
     size: medium
   sync:
     kind: GitRepository
-    url: https://github.com/Matcham89/home-cluster.git
+    url: https://github.com/Matcham89/kind-cluster-dogfood.git
     ref: refs/heads/main
     path: flux/clusters/dev
     interval: 1m
