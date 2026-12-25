@@ -1,15 +1,19 @@
-# Dev Overlay
+# Dev overlay
 
-`flux/apps/dev` is the deployment target for this single-node k3d box. The applications below are deliberately excluded from this overlay.
+`flux/apps/dev` is the current single-node k3d deployment target; it is not a Talos overlay.
 
-| App | Local state | Reason |
-| --- | --- | --- |
-| 1password | Excluded | Needs 1Password Connect |
-| agentdesktop | Excluded | Not desired |
-| longhorn-system | Excluded | No iSCSI on host |
-| flux-system | Excluded | Flux bootstrapped manually |
-| tunnel | Excluded | No Cloudflare account |
-| open-telemetry | Excluded | Webhook unusable on k3d |
-| promtail | Excluded | k3d inotify limit |
+## Secret backend
 
-Every exclusion must carry a `# LOCAL: <reason>` comment in the relevant kustomization, and this table must be updated with it.
+HashiCorp Vault is the only external secret backend. External Secrets Operator uses the `ClusterSecretStore` named `vault`, defined at `flux/apps/base/kube-ops/external-secrets/store/clustersecretstore.yaml`. It expects `kube-ops/vault-token` with key `token`, provisioned out-of-band.
+
+## Explicit local exclusions
+
+| App | Reason |
+| --- | --- |
+| agentdesktop | Not deployed |
+| flux-system | Flux bootstrapped manually |
+| kagent | Disabled: substrate has broken pod identity |
+| longhorn-system | Host has no iSCSI |
+| substrate | Incompatible with current cluster state |
+
+Each exclusion should remain commented in the overlay with its reason. Revisit these exclusions when creating a separate Talos overlay rather than enabling them in this k3d environment.

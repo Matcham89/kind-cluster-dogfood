@@ -33,6 +33,7 @@ spec:
     serviceMonitor:
       enabled: true
     installCRDs: true
+    # Keep the optional Bitwarden provider server off; Vault is the only backend.
     bitwarden-sdk-server:
       enabled: false
     certManager:
